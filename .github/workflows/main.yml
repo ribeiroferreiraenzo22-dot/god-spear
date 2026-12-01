@@ -1,0 +1,32 @@
+name: Build GodSpearPlugin
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar arquivos
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: GodSpearPlugin/pom.xml
+
+      - name: Compilar plugin
+        run: mvn -B package
+        working-directory: GodSpearPlugin
+
+      - name: Guardar arquivo JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: GodSpearPlugin-JAR
+          path: GodSpearPlugin/target/*.jar

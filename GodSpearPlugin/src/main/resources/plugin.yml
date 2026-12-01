@@ -1,0 +1,13 @@
+name: GodSpearPlugin
+version: 0.1.0
+main: br.com.godspear.GodSpearPlugin
+api-version: '26.2'
+author: OpenAI
+commands:
+  godspear:
+    description: Gives one of the custom spears.
+    usage: /godspear give <player> <speed|emerald|blood|saturation|heart|sculk|void|whiter|god>
+    permission: godspear.admin
+permissions:
+  godspear.admin:
+    default: op

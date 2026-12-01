@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.*;
+import org.bukkit.block.Biome;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.command.*;
 import org.bukkit.enchantments.Enchantment;
